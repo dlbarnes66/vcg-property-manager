@@ -599,6 +599,13 @@ enum ListingStatus {
   CLOSED
 }
 
+// What the public rentals site shows on each home: a color-coded status.
+enum ListingAvailability {
+  AVAILABLE
+  COMING_SOON
+  UNAVAILABLE
+}
+
 enum ApplicationStatus {
   NEW
   SCREENING
@@ -610,21 +617,22 @@ enum ApplicationStatus {
 
 // A vacant unit advertised on the public /rentals page.
 model Listing {
-  id                String        @id @default(cuid())
+  id                String              @id @default(cuid())
   unitId            String
-  slug              String        @unique // public link: /apply/<slug>
-  status            ListingStatus @default(DRAFT)
+  slug              String              @unique // public link: /apply/<slug>
+  status            ListingStatus       @default(DRAFT)
+  availability      ListingAvailability @default(AVAILABLE)
   headline          String
   description       String?
   rent              Int // cents, advertised contract rent
-  deposit           Int           @default(0) // cents
+  deposit           Int                 @default(0) // cents
   availableDate     DateTime?
-  acceptsVouchers   Boolean       @default(true)
+  acceptsVouchers   Boolean             @default(true)
   petPolicy         String?
   utilitiesIncluded String?
   publishedAt       DateTime?
-  createdAt         DateTime      @default(now())
-  updatedAt         DateTime      @updatedAt
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
 
   unit         Unit          @relation(fields: [unitId], references: [id], onDelete: Cascade)
   applications Application[]

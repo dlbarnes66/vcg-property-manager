@@ -39,7 +39,7 @@ export class ApplicationError extends Error {}
  */
 export async function submitApplication(slug: string, input: ApplicationInput) {
   const listing = await db.listing.findUnique({ where: { slug }, include: { unit: { include: { property: true } } } });
-  if (!listing || listing.status !== "PUBLISHED") throw new ApplicationError("This rental is no longer accepting applications.");
+  if (!listing || listing.status !== "PUBLISHED" || listing.availability === "UNAVAILABLE") throw new ApplicationError("This rental is no longer accepting applications.");
   if (input.website) return null;
 
   const req = (v: string, label: string) => {

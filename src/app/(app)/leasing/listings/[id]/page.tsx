@@ -7,6 +7,7 @@ import { Badge, Card, CardBody, CardHeader, Empty, Field, FormGrid, Input, PageH
 import { appLabel, appTone } from "@/lib/leasing-labels";
 import { centsToInput, dateToInput, fmtDate } from "@/lib/utils";
 import { setListingStatus, updateListing } from "../../actions";
+import { AvailabilityButtons } from "@/components/availability-buttons";
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -16,7 +17,8 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   });
   if (!l) notFound();
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
-  const link = `${appUrl}/apply/${l.slug}`;
+  const rentalsBase = process.env.RENTALS_HOST ? `https://${process.env.RENTALS_HOST}` : `${appUrl}`;
+  const link = `${rentalsBase}/rentals/${l.slug}`;
 
   return (
     <>
@@ -35,10 +37,16 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-2">
           <Card>
-            <CardHeader title="Public application link" subtitle={l.status === "PUBLISHED" ? "Share it anywhere: Zillow, Facebook, the VA, your HUD-VASH contacts." : "Publish the listing to start taking applications."} />
+            <CardHeader title="Status on your rentals site" subtitle="Tap to change. Unavailable homes stay visible but can't take applications." />
+            <CardBody className="flex flex-wrap gap-2">
+              <AvailabilityButtons id={id} value={l.availability} />
+            </CardBody>
+          </Card>
+          <Card>
+            <CardHeader title="Public page link" subtitle={l.status === "PUBLISHED" ? "Share it anywhere: Zillow, Facebook, the VA, your HUD-VASH contacts." : "Publish the listing to start taking applications."} />
             <CardBody className="flex flex-wrap items-center gap-3 text-sm">
               <Input readOnly value={link} className="flex-1 font-mono text-xs" aria-label="Application link" />
-              {l.status === "PUBLISHED" && <a href={`/apply/${l.slug}`} target="_blank" rel="noreferrer" className="text-navy underline">Preview</a>}
+              {l.status === "PUBLISHED" && <a href={`/rentals/${l.slug}`} target="_blank" rel="noreferrer" className="text-navy underline">Preview</a>}
             </CardBody>
           </Card>
           <Card>

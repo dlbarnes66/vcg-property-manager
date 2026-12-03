@@ -106,6 +106,15 @@ The **State** dropdown on the Forms page filters everything (your forms and the 
 
 AI drafts are a starting point, not legal advice. Landlord-tenant law differs by state and sometimes by city or county, and eviction-related notices must follow the state's process exactly. Have a local attorney review each type of form before first use. Without an Anthropic key you can still start from library templates or a blank page.
 
+## Rentals website (rentals.vcgnow.com)
+
+Your published listings appear on a public rentals site with photos, descriptions, and a color-coded status: **Available** (green), **Available soon** (amber), or **Unavailable** (red). Visitors can filter by status, open a home to see its photo gallery, and apply online. Applications land in Leasing → Applications.
+
+- Add photos and a description on the listing page in Leasing, then **Publish**. The first photo uploaded is the cover.
+- Change the status with the three colored buttons on the listing page. Unavailable homes stay visible but can't take applications; "Available soon" homes can take early applications.
+- To give it its own address: in Vercel → Settings → Domains add `rentals.vcgnow.com`, add the DNS record Vercel shows, then set `RENTALS_HOST=rentals.vcgnow.com` in Vercel's environment variables and redeploy. Without it, the site is at `/rentals` on the main address.
+- Database updates now run automatically on each Vercel deploy (`vercel-build` runs `prisma migrate deploy`).
+
 ## Reports
 
 Open **Reports** and pick one. Use the date shortcuts (Last quarter, Year to date, …) or your own dates, and optionally a single property, then **PDF** or **CSV**.

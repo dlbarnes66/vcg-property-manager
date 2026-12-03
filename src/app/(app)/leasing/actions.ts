@@ -1,5 +1,6 @@
 "use server";
 
+import { AVAILABILITY } from "@/lib/availability";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
@@ -64,6 +65,18 @@ export async function setListingStatus(id: string, status: "DRAFT" | "PUBLISHED"
 }
 
 const SCREEN = ["idVerified", "incomeVerified", "voucherVerified", "referenceChecked", "backgroundReviewed"] as const;
+
+export async function setListingAvailability(id: string, availability: "AVAILABLE" | "COMING_SOON" | "UNAVAILABLE", _: ActionResult): Promise<ActionResult> {
+  try {
+    await requireAdmin();
+    await db.listing.update({ where: { id }, data: { availability } });
+    refresh();
+    revalidatePath("/rentals", "layout");
+    return { ok: true, message: `Shown as “${AVAILABILITY[availability].label}” on your rentals site` };
+  } catch (e) {
+    return toActionError(e);
+  }
+}
 
 export async function saveScreening(id: string, _: ActionResult, fd: FormData): Promise<ActionResult> {
   try {

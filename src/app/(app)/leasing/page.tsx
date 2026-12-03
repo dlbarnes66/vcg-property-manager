@@ -7,6 +7,7 @@ import { ActionForm } from "@/components/action-form";
 import { Badge, Card, CardBody, CardHeader, Empty, Field, FormGrid, Input, PageHeader, Select, Table, Td, Th, Textarea } from "@/components/ui";
 import { cn, fmtDate, money } from "@/lib/utils";
 import { createListing } from "./actions";
+import { AvailabilityPill } from "@/components/availability-pill";
 
 export const metadata = { title: "Leasing" };
 
@@ -54,7 +55,7 @@ export default async function LeasingPage({ searchParams }: { searchParams: Prom
                       <Td className="font-medium"><Link href={`/leasing/listings/${l.id}`} className="hover:underline">{l.unit.property.name} · {l.unit.label}</Link></Td>
                       <Td className="text-muted">{l.headline}</Td>
                       <Td className="tabular text-right">{money(l.rent)}</Td>
-                      <Td><Badge tone={l.status === "PUBLISHED" ? "green" : l.status === "DRAFT" ? "amber" : "gray"}>{l.status === "PUBLISHED" ? "Live" : l.status === "DRAFT" ? "Draft" : "Closed"}</Badge></Td>
+                      <Td><span className="flex flex-wrap items-center gap-1.5"><Badge tone={l.status === "PUBLISHED" ? "green" : l.status === "DRAFT" ? "amber" : "gray"}>{l.status === "PUBLISHED" ? "Live" : l.status === "DRAFT" ? "Draft" : "Closed"}</Badge>{l.status === "PUBLISHED" && <AvailabilityPill value={l.availability} className="px-2 py-0.5" />}</span></Td>
                       <Td className="tabular text-right"><Link href={`/leasing?tab=applications`} className="hover:underline">{l._count.applications}</Link></Td>
                     </tr>
                   ))}

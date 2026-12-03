@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { BedDouble, Bath, CalendarDays, Check } from "lucide-react";
 import { db } from "@/lib/db";
 import { ApplicationForm } from "@/components/application-form";
+import { AVAILABILITY } from "@/lib/availability";
 import { PublicShell } from "@/components/public-shell";
 import { Card, CardBody } from "@/components/ui";
 import { fmtDate, money, todayUTC } from "@/lib/utils";
@@ -27,7 +28,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ slug: st
 
   return (
     <PublicShell>
-      <a href="/rentals" className="text-xs text-muted hover:text-ink">← All homes</a>
+      <a href={`/rentals/${l.slug}`} className="text-xs text-muted hover:text-ink">← Back to this home</a>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">{l.headline}</h1>
@@ -67,7 +68,11 @@ export default async function ApplyPage({ params }: { params: Promise<{ slug: st
         <CardBody>
           <h2 className="mb-1 text-lg font-semibold">Apply for this home</h2>
           <p className="mb-5 text-sm text-muted">It takes about 5 minutes. There&apos;s no application fee.</p>
-          <ApplicationForm action={applyForListing.bind(null, slug)} />
+          {AVAILABILITY[l.availability].canApply ? (
+            <ApplicationForm action={applyForListing.bind(null, slug)} />
+          ) : (
+            <p className="rounded-md bg-paper p-4 text-sm text-muted">This home isn&apos;t taking applications right now. <a href="/rentals?show=AVAILABLE" className="font-medium text-navy underline">See available homes</a></p>
+          )}
         </CardBody>
       </Card>
     </PublicShell>
